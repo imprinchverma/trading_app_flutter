@@ -51,10 +51,9 @@ class PortfolioSummary {
 /// without triggering full-list rebuilds on every tick.
 class LiveHoldingsCoordinator {
   LiveHoldingsCoordinator({
-    required PortfolioController portfolio,
-    required MarketFeedService marketFeed,
-  }) : _portfolio = portfolio,
-       _marketFeed = marketFeed {
+    required this._portfolio,
+    required this._marketFeed,
+  }) {
     _portfolio.addListener(_onPortfolioChanged);
     _syncQuoteSubscriptions();
     _recompute();

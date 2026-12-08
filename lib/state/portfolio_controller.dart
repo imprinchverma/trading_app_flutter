@@ -70,10 +70,9 @@ class OrderExecutionResult {
 /// Manages wallet balance, stock holdings, and order history with persistence.
 class PortfolioController extends ChangeNotifier {
   PortfolioController({
-    required StorageService storage,
-    required MarketFeedService marketFeed,
-  }) : _storage = storage,
-       _marketFeed = marketFeed {
+    required this._storage,
+    required this._marketFeed,
+  }) {
     _loadInitial();
   }
 
