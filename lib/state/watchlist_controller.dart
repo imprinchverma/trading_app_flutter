@@ -170,27 +170,22 @@ class WatchlistController extends ChangeNotifier {
     _persistWatchlists();
   }
 
-  /// Reorders a stock inside [watchlistId] using Flutter's [ReorderableListView]
-  /// semantics (`newIndex` is adjusted if greater than `oldIndex`).
+  /// Reorders a stock inside [watchlistId] using [ReorderableListView.onReorderItem]
+  /// semantics (`newIndex` is the post-removal target index).
   void reorderStock(String watchlistId, int oldIndex, int newIndex) {
     final idx = _watchlists.indexWhere((w) => w.id == watchlistId);
     if (idx == -1) return;
     final current = _watchlists[idx];
     if (oldIndex < 0 || oldIndex >= current.symbols.length) return;
-
-    var targetIndex = newIndex;
-    if (targetIndex > oldIndex) {
-      targetIndex -= 1;
-    }
-    if (targetIndex < 0 ||
-        targetIndex >= current.symbols.length ||
-        targetIndex == oldIndex) {
+    if (newIndex < 0 ||
+        newIndex >= current.symbols.length ||
+        newIndex == oldIndex) {
       return;
     }
 
     final updated = List<String>.from(current.symbols);
     final moved = updated.removeAt(oldIndex);
-    updated.insert(targetIndex, moved);
+    updated.insert(newIndex, moved);
     _watchlists[idx] = current.copyWith(symbols: updated);
     notifyListeners();
     _persistWatchlists();

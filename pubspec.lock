@@ -249,7 +249,7 @@ packages:
     source: hosted
     version: "2.1.8"
   rational:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: rational
       sha256: "295b03f8e14122a09bdee93358b3ecb712e442541089ed66c338479da01b73ad"
